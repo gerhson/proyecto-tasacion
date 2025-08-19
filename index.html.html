@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tasación Lima & Callao por Zonas — Cuneo</title>
+  <meta name="description" content="Calculadora ACM por distrito y zona para Lima y Callao. Muestra valor estimado, rango y precio por m²." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">C</div>
+      <div>
+        <h1>Tasador por Distritos y Zonas — Lima & Callao</h1>
+        <p class="lead">Elige <strong>distrito</strong> y <strong>zona</strong>, ingresa datos del inmueble y obtén <strong>valor estimado</strong> con rango ±%. Datos base editables.</p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Resultado</h2>
+        <div id="summary" class="muted">Completa el formulario…</div>
+        <div class="kpi">
+          <div class="box">
+            <h3>Rango inferior</h3>
+            <div id="kLow" class="val">—</div>
+            <div id="kLowM2" class="small muted">— / m²</div>
+          </div>
+          <div class="box">
+            <h3>Valor estimado</h3>
+            <div id="kMid" class="val">—</div>
+            <div id="kMidM2" class="small muted">— / m²</div>
+          </div>
+          <div class="box">
+            <h3>Rango superior</h3>
+            <div id="kHigh" class="val">—</div>
+            <div id="kHighM2" class="small muted">— / m²</div>
+          </div>
+        </div>
+        <details class="small" style="margin-top:10px">
+          <summary>Metodología</summary>
+          <ul>
+            <li>Base: precio por m² del <strong>distrito</strong> × <strong>factor de zona</strong>.</li>
+            <li>Ajustes: antigüedad (−0.5%/año, máx. −15%), dormitorios (+2% sobre 2, máx. +6%), estado (exc +5%, reg 0%, a remodelar −7%).</li>
+            <li>Rango: ± margen de error configurable.</li>
+          </ul>
+        </details>
+      </section>
+
+      <aside class="card">
+        <form id="calc">
+          <h2>Datos del inmueble</h2>
+          <label>Distrito</label>
+          <select id="distrito"></select>
+
+          <label>Zona del distrito</label>
+          <select id="zona"></select>
+
+          <div class="row">
+            <div>
+              <label>Área (m²)</label>
+              <input id="area" type="number" min="10" value="75" />
+            </div>
+            <div>
+              <label>Dormitorios</label>
+              <input id="beds" type="number" min="1" value="3" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Antigüedad (años)</label>
+              <input id="age" type="number" min="0" value="15" />
+            </div>
+            <div>
+              <label>Estado</label>
+              <select id="cond">
+                <option value="EXC">Excelente</option>
+                <option value="REG" selected>Regular</option>
+                <option value="REM">A remodelar</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Margen de error (±%)</label>
+              <input id="err" type="number" min="5" max="35" value="20" />
+            </div>
+            <div>
+              <label>Moneda</label>
+              <select id="currency">
+                <option value="PEN" selected>S/ (soles)</option>
+                <option value="USD">USD</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="cta" type="submit">🔍 Calcular</button>
+          <div id="calcMsg" class="small muted" style="margin-top:8px">Tip: si no distingues zona, usa “Central”.</div>
+        </form>
+      </aside>
+    </main>
+
+    <footer>
+      <p class="small muted">© Cuneo & Asociados · Demo ACM. Actualiza los valores base en <code>script.js</code> (objeto <code>DATA</code>). Tipo de cambio editable.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
